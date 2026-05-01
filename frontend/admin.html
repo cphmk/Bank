@@ -274,11 +274,11 @@ function openInterestModal(accountId, name) {
   interestAccountId = accountId;
   document.getElementById('interestAccountName').textContent = `#${accountId} – ${name}`;
   document.getElementById('interestRate').value = '';
-  document.getElementById('interestModal').classList.add('active');
+  document.getElementById('interestModal').classList.add('open');
 }
 
 function closeInterestModal() {
-  document.getElementById('interestModal').classList.remove('active');
+  document.getElementById('interestModal').classList.remove('open');
   interestAccountId = null;
 }
 
