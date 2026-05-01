@@ -1,0 +1,28 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Maven
+target/
+*.jar
+*.war
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+
+# Docker volumes
+bankapp-data/

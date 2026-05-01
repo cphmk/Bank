@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard – Kagerupsømagle Andelskasse</title>
+<link rel="stylesheet" href="ka.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">KA</div>
+      <div class="sidebar-logo-text">
+        <span class="sidebar-logo-name">Kagerupsømagle</span>
+        <span class="sidebar-logo-sub">Andelskasse</span>
+      </div>
+    </div>
+    <div class="sidebar-divider"></div>
+
+    <a href="#" class="nav-item active" onclick="showSection('overview', this)" id="navOverview">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </span>
+      Overblik
+    </a>
+    <a href="#" class="nav-item" onclick="showSection('loan', this)" id="navLoan">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      </span>
+      Låneberegner
+    </a>
+
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-divider"></div>
+
+    <div class="nav-item" style="cursor:default;">
+      <div class="topbar-avatar" style="width:28px;height:28px;font-size:12px;" id="sidebarAvatar">A</div>
+      <div style="display:flex;flex-direction:column;">
+        <span id="sidebarName" style="font-size:13px;font-weight:500;">Bruger</span>
+        <span id="sidebarRole" style="font-size:10px;color:var(--neutral-400);"></span>
+      </div>
+    </div>
+    <a href="#" class="nav-item" onclick="handleLogout(event)">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </span>
+      Log ud
+    </a>
+  </nav>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-greeting">
+        <div class="t-title" id="greeting">God dag</div>
+        <p class="t-small" id="dateStr"></p>
+      </div>
+      <div class="topbar-avatar" id="topAvatar">A</div>
+    </div>
+
+    <!-- ═══ OVERBLIK SEKTION ═══ -->
+    <div id="sectionOverview">
+      <div>
+        <div class="t-label" style="margin-bottom:12px;">Din konto</div>
+        <div class="balance-grid" id="balanceGrid">
+          <div class="balance-card" style="background:var(--neutral-100);border:1.5px solid var(--neutral-200);">
+            <div class="balance-card-label" style="color:var(--neutral-400);">Henter konto…</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="t-label" style="margin-bottom:12px;">Hurtige handlinger</div>
+        <div class="quick-actions">
+          <div class="action-card" onclick="openModal('depositModal')">
+            <div class="action-icon" style="background:var(--green-100); color:var(--green-700);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19,12 12,19 5,12"/></svg>
+            </div>
+            <div class="action-label">Indbetal</div>
+          </div>
+          <div class="action-card" onclick="openModal('withdrawModal')">
+            <div class="action-icon" style="background:var(--red-100); color:var(--red-700);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5,12 12,5 19,12"/></svg>
+            </div>
+            <div class="action-label">Hæv</div>
+          </div>
+          <div class="action-card" onclick="openModal('transferModal')">
+            <div class="action-icon" style="background:var(--navy-100); color:var(--navy-700);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17,1 21,5 17,9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7,23 3,19 7,15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <div class="action-label">Overfør</div>
+          </div>
+          <div class="action-card" onclick="openModal('interestModal')">
+            <div class="action-icon" style="background:var(--amber-100); color:var(--amber-600);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+            </div>
+            <div class="action-label">Rente</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start;">
+        <div class="card">
+          <div class="card-header">
+            <span class="section-title">Seneste transaktioner</span>
+          </div>
+          <div class="tx-list" id="dashTxList">
+            <div style="padding:24px; text-align:center;" class="t-small">Henter transaktioner…</div>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="row-spread">
+            <span class="section-title">Valutaomregner</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Valuta</label>
+            <select class="form-input" id="currencySelect">
+              <option value="EUR">EUR – Euro</option>
+              <option value="USD">USD – Dollar</option>
+              <option value="GBP">GBP – Pund</option>
+              <option value="SEK">SEK – Svensk krone</option>
+              <option value="NOK">NOK – Norsk krone</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary btn-sm btn-full" onclick="doConvert()">Omregn saldo</button>
+          <div id="currencyResult" style="text-align:center;font-size:18px;font-weight:700;color:var(--navy-800);padding:8px 0;min-height:40px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LÅNEBEREGNER SEKTION ═══ -->
+    <div id="sectionLoan" style="display:none;">
+      <div class="t-label" style="margin-bottom:12px;">Låneberegner</div>
+
+      <div style="display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:start;">
+        <div class="card card-pad" style="display:flex;flex-direction:column;gap:16px;">
+          <span class="section-title">Beregn dit lån</span>
+          <div class="form-group">
+            <label class="form-label">Lånebeløb (kr)</label>
+            <input class="form-input" type="number" id="loanAmount" placeholder="100000" min="1" step="1000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Årlig rente (%)</label>
+            <input class="form-input" type="number" id="loanRate" placeholder="5.0" min="0.1" max="100" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Løbetid (år)</label>
+            <input class="form-input" type="number" id="loanYears" placeholder="10" min="1" max="30" step="1" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="doLoanCalc()">Beregn</button>
+        </div>
+
+        <div>
+          <div id="loanSummary" style="display:none;">
+            <div class="stat-grid" style="margin-bottom:20px;">
+              <div class="stat-card">
+                <div class="stat-value" id="loanMonthly">–</div>
+                <div class="stat-label">Månedlig ydelse</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="loanTotal">–</div>
+                <div class="stat-label">Samlet tilbagebetaling</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="loanInterest">–</div>
+                <div class="stat-label">Samlede renter</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="section-title">Betalingsplan</span>
+              </div>
+              <div style="max-height:400px;overflow-y:auto;">
+                <table class="data-table" id="loanTable">
+                  <thead>
+                    <tr>
+                      <th>Måned</th>
+                      <th>Ydelse</th>
+                      <th>Afdrag</th>
+                      <th>Rente</th>
+                      <th>Restgæld</th>
+                    </tr>
+                  </thead>
+                  <tbody id="loanBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="loanEmpty" class="card card-pad" style="text-align:center;color:var(--neutral-400);padding:48px;">
+            Udfyld formularen og tryk <strong>Beregn</strong> for at se din betalingsplan.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Deposit Modal -->
+<div class="modal-overlay" id="depositModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="t-heading">Indbetal penge</span>
+      <button class="modal-close" onclick="closeModal('depositModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Beløb (kr)</label>
+        <input class="form-input" type="number" id="depositAmount" placeholder="0,00" min="0.01" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Beskrivelse (valgfrit)</label>
+        <input class="form-input" type="text" id="depositDesc" placeholder="F.eks. Løn, opsparing…" maxlength="100" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('depositModal')">Annuller</button>
+      <button class="btn btn-primary" onclick="doDeposit()">Indbetal</button>
+    </div>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal-overlay" id="withdrawModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="t-heading">Hæv penge</span>
+      <button class="modal-close" onclick="closeModal('withdrawModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Beløb (kr)</label>
+        <input class="form-input" type="number" id="withdrawAmount" placeholder="0,00" min="0.01" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Beskrivelse (valgfrit)</label>
+        <input class="form-input" type="text" id="withdrawDesc" placeholder="F.eks. Husleje, dagligvarer…" maxlength="100" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('withdrawModal')">Annuller</button>
+      <button class="btn btn-primary" onclick="doWithdraw()">Hæv</button>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Modal -->
+<div class="modal-overlay" id="transferModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="t-heading">Overfør penge</span>
+      <button class="modal-close" onclick="closeModal('transferModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Til konto (ID)</label>
+        <input class="form-input" type="number" id="transferTo" placeholder="Modtagerens konto-ID" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Beløb (kr)</label>
+        <input class="form-input" type="number" id="transferAmount" placeholder="0,00" min="0.01" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Beskrivelse (valgfrit)</label>
+        <input class="form-input" type="text" id="transferDesc" placeholder="F.eks. Husleje, fællesudgifter…" maxlength="100" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('transferModal')">Annuller</button>
+      <button class="btn btn-primary" onclick="doTransfer()">Overfør</button>
+    </div>
+  </div>
+</div>
+
+<!-- Interest Modal -->
+<div class="modal-overlay" id="interestModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="t-heading">Beregn rente</span>
+      <button class="modal-close" onclick="closeModal('interestModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Årlig rentesats (%)</label>
+        <input class="form-input" type="number" id="interestRate" placeholder="5.0" min="0.01" max="100" step="0.1" />
+        <span class="form-hint">Mellem 0 og 100%</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('interestModal')">Annuller</button>
+      <button class="btn btn-primary" onclick="doInterest()">Beregn og tilføj</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const API = 'http://localhost:8080/api';
+
+/* Auth */
+function getUser() { try { return JSON.parse(localStorage.getItem('ka_user') || '{}'); } catch { return {}; } }
+function handleLogout(e) {
+  e.preventDefault();
+  fetch(`${API}/users/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});
+  localStorage.removeItem('ka_user');
+  window.location.href = 'index.html';
+}
+if (!localStorage.getItem('ka_user')) window.location.href = 'index.html';
+const _u = getUser();
+if (_u.role === 'ADMIN') window.location.href = 'admin.html';
+
+/* Toast */
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${type === 'success' ? '✓' : '✕'}</span> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+/* Modal */
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+/* Greeting */
+const user = getUser();
+const userName = (user.name || 'Bruger').split(' ')[0];
+const hour = new Date().getHours();
+const greetWord = hour < 12 ? 'God morgen' : hour < 18 ? 'God eftermiddag' : 'God aften';
+document.getElementById('greeting').textContent = `${greetWord}, ${userName}`;
+document.getElementById('dateStr').textContent = new Date().toLocaleDateString('da-DK', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+document.getElementById('topAvatar').textContent = userName[0].toUpperCase();
+document.getElementById('sidebarAvatar').textContent = userName[0].toUpperCase();
+document.getElementById('sidebarName').textContent = userName;
+document.getElementById('sidebarRole').textContent = user.role === 'ADMIN' ? 'Administrator' : 'Kunde';
+
+/* Format */
+function fmtDKK(n) {
+  return Number(n).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr';
+}
+
+/* Account */
+let accountId = null;
+
+async function loadAccount() {
+  try {
+    const res = await fetch(`${API}/accounts/${user.id}`, {
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    accountId = data.id;
+    renderBalance(data.balance);
+    loadTransactions();
+  } catch {
+    document.getElementById('balanceGrid').innerHTML = '<div class="balance-card" style="background:var(--neutral-100);border:1.5px solid var(--neutral-200);"><div class="balance-card-label" style="color:var(--neutral-400);">Kunne ikke hente konto</div></div>';
+  }
+}
+
+function renderBalance(balance) {
+  document.getElementById('balanceGrid').innerHTML = `
+    <div class="balance-card" style="background:#1a2e55;color:#fff;">
+      <div class="balance-card-label">Lønkonto</div>
+      <div class="balance-card-amount">${fmtDKK(balance)}</div>
+      <div class="balance-card-sub">Konto #${accountId}</div>
+    </div>`;
+}
+
+/* Transactions */
+async function loadTransactions() {
+  const list = document.getElementById('dashTxList');
+  if (!accountId) { list.innerHTML = '<div style="padding:24px;text-align:center;" class="t-small">Ingen konto fundet.</div>'; return; }
+  try {
+    const res = await fetch(`${API}/accounts/${accountId}/transactions`, {
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!res.ok) throw new Error();
+    const txs = await res.json();
+    if (!txs.length) { list.innerHTML = '<div style="padding:24px;text-align:center;" class="t-small">Ingen transaktioner endnu.</div>'; return; }
+    list.innerHTML = txs.slice(0, 10).map(tx => {
+      const pos = tx.type === 'DEPOSIT';
+      const typeLabel = tx.type === 'DEPOSIT' ? 'Indbetaling' : tx.type === 'WITHDRAWAL' ? 'Hævning' : 'Overførsel';
+      const label = tx.description || typeLabel;
+      const d = new Date(tx.createdAt).toLocaleDateString('da-DK', { day:'numeric', month:'short', year:'numeric' });
+      const icon = pos
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19,12 12,19 5,12"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5,12 12,5 19,12"/></svg>`;
+      return `
+        <div class="tx-row">
+          <div class="tx-icon" style="background:${pos ? 'var(--green-100)' : 'var(--red-100)'}; color:${pos ? 'var(--green-700)' : 'var(--red-700)'};">${icon}</div>
+          <div class="tx-info">
+            <div class="tx-name">${label}</div>
+            <div class="tx-date">${d}</div>
+          </div>
+          <div class="tx-amount ${pos ? 'pos' : 'neg'}">${pos ? '+' : '-'}${fmtDKK(tx.amount)}</div>
+        </div>`;
+    }).join('');
+  } catch {
+    list.innerHTML = '<div style="padding:24px;text-align:center;" class="t-small">Kunne ikke hente transaktioner.</div>';
+  }
+}
+
+/* Deposit */
+async function doDeposit() {
+  const amt = parseFloat(document.getElementById('depositAmount').value);
+  const desc = document.getElementById('depositDesc').value.trim() || null;
+  if (!amt || amt <= 0) { showToast('Ugyldigt beløb', 'error'); return; }
+  try {
+    const res = await fetch(`${API}/accounts/${accountId}/deposit`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ amount: amt, description: desc }),
+    });
+    if (!res.ok) throw new Error((await res.json()).message || 'Fejl');
+    showToast(`${fmtDKK(amt)} indsat`);
+    closeModal('depositModal');
+    document.getElementById('depositAmount').value = '';
+    document.getElementById('depositDesc').value = '';
+    loadAccount();
+  } catch (ex) { showToast(ex.message, 'error'); }
+}
+
+/* Withdraw */
+async function doWithdraw() {
+  const amt = parseFloat(document.getElementById('withdrawAmount').value);
+  const desc = document.getElementById('withdrawDesc').value.trim() || null;
+  if (!amt || amt <= 0) { showToast('Ugyldigt beløb', 'error'); return; }
+  try {
+    const res = await fetch(`${API}/accounts/${accountId}/withdraw`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ amount: amt, description: desc }),
+    });
+    if (!res.ok) throw new Error((await res.json()).message || 'Fejl');
+    showToast(`${fmtDKK(amt)} hævet`);
+    closeModal('withdrawModal');
+    document.getElementById('withdrawAmount').value = '';
+    document.getElementById('withdrawDesc').value = '';
+    loadAccount();
+  } catch (ex) { showToast(ex.message, 'error'); }
+}
+
+/* Transfer */
+async function doTransfer() {
+  const toId = document.getElementById('transferTo').value;
+  const amt = parseFloat(document.getElementById('transferAmount').value);
+  const desc = document.getElementById('transferDesc').value.trim() || null;
+  if (!toId) { showToast('Angiv modtager-konto', 'error'); return; }
+  if (!amt || amt <= 0) { showToast('Ugyldigt beløb', 'error'); return; }
+  try {
+    const res = await fetch(`${API}/accounts/transfer`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ fromAccountId: accountId, toAccountId: parseInt(toId), amount: amt, description: desc }),
+    });
+    if (!res.ok) throw new Error((await res.json()).message || 'Fejl');
+    showToast(`${fmtDKK(amt)} overført`);
+    closeModal('transferModal');
+    document.getElementById('transferTo').value = '';
+    document.getElementById('transferAmount').value = '';
+    document.getElementById('transferDesc').value = '';
+    loadAccount();
+  } catch (ex) { showToast(ex.message, 'error'); }
+}
+
+/* Interest */
+async function doInterest() {
+  const rate = parseFloat(document.getElementById('interestRate').value);
+  if (!rate || rate <= 0) { showToast('Ugyldig rentesats', 'error'); return; }
+  try {
+    const res = await fetch(`${API}/accounts/${accountId}/interest`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ annualRatePercent: rate }),
+    });
+    if (!res.ok) throw new Error((await res.json()).message || 'Fejl');
+    showToast('Rente tilføjet');
+    closeModal('interestModal');
+    document.getElementById('interestRate').value = '';
+    loadAccount();
+  } catch (ex) { showToast(ex.message, 'error'); }
+}
+
+/* Currency */
+async function doConvert() {
+  const currency = document.getElementById('currencySelect').value;
+  const el = document.getElementById('currencyResult');
+  el.textContent = 'Omregner…';
+  try {
+    const res = await fetch(`${API}/currency/convert?accountId=${accountId}&currency=${currency}`, { credentials: 'include' });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    if (data.message) {
+      el.textContent = data.message;
+      el.style.fontSize = '14px';
+    } else {
+      el.textContent = `${fmtDKK(data.originalBalance)} = ${Number(data.convertedBalance).toFixed(2)} ${data.currency}`;
+      el.style.fontSize = '18px';
+    }
+  } catch {
+    el.textContent = 'Omregning ikke tilgængelig';
+    el.style.fontSize = '14px';
+  }
+}
+
+/* Section switching */
+function showSection(section, navEl) {
+  document.getElementById('sectionOverview').style.display = section === 'overview' ? 'block' : 'none';
+  document.getElementById('sectionLoan').style.display = section === 'loan' ? 'block' : 'none';
+  document.querySelectorAll('.sidebar .nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+}
+
+/* Loan calculator */
+async function doLoanCalc() {
+  const amount = parseFloat(document.getElementById('loanAmount').value);
+  const rate = parseFloat(document.getElementById('loanRate').value);
+  const years = parseInt(document.getElementById('loanYears').value);
+
+  if (!amount || amount <= 0) { showToast('Angiv et gyldigt lånebeløb', 'error'); return; }
+  if (!rate || rate <= 0) { showToast('Angiv en gyldig rente', 'error'); return; }
+  if (!years || years < 1) { showToast('Angiv en gyldig løbetid', 'error'); return; }
+
+  try {
+    const res = await fetch(`${API}/loan/calculate`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ amount, annualRatePercent: rate, termYears: years }),
+    });
+    if (!res.ok) throw new Error((await res.json()).message || 'Fejl i beregning');
+    const data = await res.json();
+
+    document.getElementById('loanMonthly').textContent = fmtDKK(data.monthlyPayment);
+    document.getElementById('loanTotal').textContent = fmtDKK(data.totalPayment);
+    document.getElementById('loanInterest').textContent = fmtDKK(data.totalInterest);
+
+    const body = document.getElementById('loanBody');
+    body.innerHTML = data.schedule.map(p => `
+      <tr>
+        <td>${p.month}</td>
+        <td>${fmtDKK(p.payment)}</td>
+        <td>${fmtDKK(p.principal)}</td>
+        <td>${fmtDKK(p.interest)}</td>
+        <td style="font-weight:600;">${fmtDKK(p.remainingBalance)}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('loanSummary').style.display = 'block';
+    document.getElementById('loanEmpty').style.display = 'none';
+  } catch (ex) {
+    showToast(ex.message, 'error');
+  }
+}
+
+/* Init */
+loadAccount();
+</script>
+</body>
+</html>

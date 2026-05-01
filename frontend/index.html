@@ -7,12 +7,49 @@
 <link rel="stylesheet" href="ka.css" />
 <style>
   body { background: var(--neutral-50); }
+  .hints-box {
+    background: var(--amber-100);
+    border: 1.5px solid #e5c76b;
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-top: 8px;
+  }
+  .hints-box summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--amber-600);
+    cursor: pointer;
+  }
+  .hints-table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .hints-table th {
+    text-align: left;
+    padding: 4px 8px;
+    color: var(--neutral-600);
+    font-weight: 600;
+    border-bottom: 1px solid #d4b44a;
+  }
+  .hints-table td {
+    padding: 4px 8px;
+    color: var(--neutral-800);
+  }
+  .hints-table .role-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: var(--radius-full);
+  }
+  .role-admin { background: var(--red-100); color: var(--red-700); }
+  .role-user { background: var(--green-100); color: var(--green-700); }
 </style>
 </head>
 <body>
 
 <div class="login-shell">
-  <!-- Brand panel -->
   <aside class="login-brand">
     <div class="login-brand-logo">
       <div class="login-brand-mark">KA</div>
@@ -33,11 +70,9 @@
       <div class="login-feature"><div class="login-feature-dot"></div>Øjeblikkelige overførsler</div>
       <div class="login-feature"><div class="login-feature-dot"></div>Fuld transaktionshistorik</div>
       <div class="login-feature"><div class="login-feature-dot"></div>Valutaomregning i realtid</div>
-
     </div>
   </aside>
 
-  <!-- Form panel -->
   <main class="login-form-panel">
     <div class="login-form-box">
       <div>
@@ -45,13 +80,11 @@
         <p class="t-body t-small">Log ind på din konto for at fortsætte</p>
       </div>
 
-      <!-- Tabs -->
-      <div class="login-tabs" id="authTabs">
+      <div class="login-tabs">
         <div class="login-tab active" data-tab="login" onclick="switchTab('login')">Log ind</div>
         <div class="login-tab" data-tab="register" onclick="switchTab('register')">Opret konto</div>
       </div>
 
-      <!-- Login form -->
       <form id="loginForm" class="col" style="gap:16px;" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label class="form-label">E-mail</label>
@@ -62,31 +95,14 @@
           <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
         </div>
 
-        <div class="row-spread" style="font-size:13px;">
-          <label class="row" style="gap:7px; cursor:pointer;">
-            <input type="checkbox" /> Husk mig
-          </label>
-          <a href="#" style="color:var(--navy-600); font-weight:500;">Glemt adgangskode?</a>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg btn-full" id="loginBtn">
-          Log ind
-        </button>
-
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="loginBtn">Log ind</button>
         <div id="loginError" class="form-hint" style="color:var(--red-700);text-align:center;display:none;"></div>
       </form>
 
-      <!-- Register form -->
       <form id="registerForm" class="col" style="gap:16px;display:none;" onsubmit="handleRegister(event)">
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label">Fornavn</label>
-            <input class="form-input" type="text" id="regFirst" placeholder="Anders" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Efternavn</label>
-            <input class="form-input" type="text" id="regLast" placeholder="Nielsen" required />
-          </div>
+        <div class="form-group">
+          <label class="form-label">Navn</label>
+          <input class="form-input" type="text" id="regName" placeholder="Anders Nielsen" required />
         </div>
         <div class="form-group">
           <label class="form-label">E-mail</label>
@@ -94,33 +110,43 @@
         </div>
         <div class="form-group">
           <label class="form-label">Adgangskode</label>
-          <input class="form-input" type="password" id="regPassword" placeholder="Mindst 8 tegn" required minlength="8" />
-          <span class="form-hint">Mindst 8 tegn, brug både tal og bogstaver</span>
+          <input class="form-input" type="password" id="regPassword" placeholder="Mindst 6 tegn" required minlength="6" />
+          <span class="form-hint">Mindst 6 tegn</span>
         </div>
         <div class="form-group">
           <label class="form-label">Gentag adgangskode</label>
           <input class="form-input" type="password" id="regPassword2" placeholder="••••••••" required />
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg btn-full" id="registerBtn">
-          Opret konto
-        </button>
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="registerBtn">Opret konto</button>
         <div id="registerError" class="form-hint" style="color:var(--red-700);text-align:center;display:none;"></div>
         <div id="registerSuccess" class="form-hint" style="color:var(--green-700);text-align:center;display:none;"></div>
       </form>
 
-      <p class="t-small" style="text-align:center; color:var(--neutral-400);">
-        Ved at logge ind accepterer du vores <a href="#" style="color:var(--navy-600);">vilkår</a> og <a href="#" style="color:var(--navy-600);">privatlivspolitik</a>.
-      </p>
+      <!-- Testbruger-hints -->
+      <details class="hints-box" open>
+        <summary>Testbrugere (studieprojekt)</summary>
+        <table class="hints-table">
+          <thead>
+            <tr><th>Navn</th><th>Email</th><th>Password</th><th>Rolle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Admin Hansen</td><td>admin@ka.dk</td><td>admin123</td><td><span class="role-badge role-admin">ADMIN</span></td></tr>
+            <tr><td>Hans Jensen</td><td>hans@ka.dk</td><td>hans123</td><td><span class="role-badge role-user">USER</span></td></tr>
+            <tr><td>Mette Nielsen</td><td>mette@ka.dk</td><td>mette123</td><td><span class="role-badge role-user">USER</span></td></tr>
+            <tr><td>Lars Pedersen</td><td>lars@ka.dk</td><td>lars123</td><td><span class="role-badge role-user">USER</span></td></tr>
+            <tr><td>Sofia Andersen</td><td>sofia@ka.dk</td><td>sofia123</td><td><span class="role-badge role-user">USER</span></td></tr>
+          </tbody>
+        </table>
+      </details>
     </div>
   </main>
 </div>
 
-<!-- Toast -->
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-  const API = '/api';
+  const API = 'http://localhost:8080/api';
 
   function switchTab(tab) {
     document.querySelectorAll('.login-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
@@ -153,15 +179,15 @@
       const res = await fetch(`${API}/users/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(body),
       });
       if (!res.ok) throw new Error((await res.json()).message || 'Forkert email eller adgangskode');
       const data = await res.json();
-      // Store token/user info
-      localStorage.setItem('ka_token', data.token || '');
-      localStorage.setItem('ka_user',  JSON.stringify(data.user || data));
+      localStorage.setItem('ka_user', JSON.stringify(data));
       showToast('Logget ind! Omdirigerer…');
-      setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+      const target = data.role === 'ADMIN' ? 'admin.html' : 'dashboard.html';
+      setTimeout(() => { window.location.href = target; }, 800);
     } catch (ex) {
       err.textContent = ex.message;
       err.style.display = 'block';
@@ -187,7 +213,7 @@
     }
 
     const body = {
-      name:     `${document.getElementById('regFirst').value} ${document.getElementById('regLast').value}`.trim(),
+      name:     document.getElementById('regName').value.trim(),
       email:    document.getElementById('regEmail').value,
       password: p1,
     };
@@ -196,6 +222,7 @@
       const res = await fetch(`${API}/users/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(body),
       });
       if (!res.ok) throw new Error((await res.json()).message || 'Oprettelse fejlede');
@@ -211,9 +238,9 @@
     }
   }
 
-  // If already logged in, go to dashboard
-  if (localStorage.getItem('ka_token')) {
-    window.location.href = 'dashboard.html';
+  if (localStorage.getItem('ka_user')) {
+    const u = JSON.parse(localStorage.getItem('ka_user'));
+    window.location.href = u.role === 'ADMIN' ? 'admin.html' : 'dashboard.html';
   }
 </script>
 </body>
