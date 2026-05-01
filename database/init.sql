@@ -1,6 +1,7 @@
 -- Kagerupsømagle Andelskasse – DDL + Seed Data
 -- Kører automatisk ved første docker-compose up
 
+SET NAMES utf8mb4;
 USE bankapp;
 
 -- ══════════════════════════════════════

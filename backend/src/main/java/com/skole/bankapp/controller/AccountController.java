@@ -68,13 +68,4 @@ public class AccountController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/{id}/interest")
-    public ResponseEntity<AccountResponse> calculateInterest(@PathVariable Long id, @RequestBody InterestRequest request) {
-        BigDecimal interest = accountService.calculateInterest(id, request.getAnnualRatePercent());
-        BigDecimal newBalance = accountService.getBalance(id);
-        AccountResponse response = new AccountResponse();
-        response.setId(id);
-        response.setBalance(newBalance);
-        return ResponseEntity.ok(response);
-    }
 }

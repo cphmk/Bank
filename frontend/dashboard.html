@@ -91,11 +91,11 @@
             </div>
             <div class="action-label">Overfør</div>
           </div>
-          <div class="action-card" onclick="openModal('interestModal')">
+          <div class="action-card" onclick="showSection('loan', document.getElementById('navLoan'))">
             <div class="action-icon" style="background:var(--amber-100); color:var(--amber-600);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
             </div>
-            <div class="action-label">Rente</div>
+            <div class="action-label">Låneberegner</div>
           </div>
         </div>
       </div>
@@ -276,26 +276,6 @@
   </div>
 </div>
 
-<!-- Interest Modal -->
-<div class="modal-overlay" id="interestModal">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="t-heading">Beregn rente</span>
-      <button class="modal-close" onclick="closeModal('interestModal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label class="form-label">Årlig rentesats (%)</label>
-        <input class="form-input" type="number" id="interestRate" placeholder="5.0" min="0.01" max="100" step="0.1" />
-        <span class="form-hint">Mellem 0 og 100%</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('interestModal')">Annuller</button>
-      <button class="btn btn-primary" onclick="doInterest()">Beregn og tilføj</button>
-    </div>
-  </div>
-</div>
 
 <div class="toast-container" id="toastContainer"></div>
 
@@ -471,22 +451,6 @@ async function doTransfer() {
   } catch (ex) { showToast(ex.message, 'error'); }
 }
 
-/* Interest */
-async function doInterest() {
-  const rate = parseFloat(document.getElementById('interestRate').value);
-  if (!rate || rate <= 0) { showToast('Ugyldig rentesats', 'error'); return; }
-  try {
-    const res = await fetch(`${API}/accounts/${accountId}/interest`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-      body: JSON.stringify({ annualRatePercent: rate }),
-    });
-    if (!res.ok) throw new Error((await res.json()).message || 'Fejl');
-    showToast('Rente tilføjet');
-    closeModal('interestModal');
-    document.getElementById('interestRate').value = '';
-    loadAccount();
-  } catch (ex) { showToast(ex.message, 'error'); }
-}
 
 /* Currency */
 async function doConvert() {

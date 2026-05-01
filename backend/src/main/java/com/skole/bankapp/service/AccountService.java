@@ -110,19 +110,6 @@ public class AccountService {
     }
 
     @Transactional
-    public Account createAccount(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException("Bruger ikke fundet"));
-
-        if (accountRepository.existsByUserId(userId)) {
-            throw new AccountAlreadyExistsException("Bruger har allerede en konto");
-        }
-
-        Account account = new Account(user);
-        return accountRepository.save(account);
-    }
-
-    @Transactional
     public BigDecimal calculateInterest(Long accountId, double annualRatePercent) {
         if (annualRatePercent <= 0) {
             throw new IllegalArgumentException("Rente skal være positiv");
@@ -146,4 +133,18 @@ public class AccountService {
 
         return interest;
     }
+
+    @Transactional
+    public Account createAccount(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException("Bruger ikke fundet"));
+
+        if (accountRepository.existsByUserId(userId)) {
+            throw new AccountAlreadyExistsException("Bruger har allerede en konto");
+        }
+
+        Account account = new Account(user);
+        return accountRepository.save(account);
+    }
+
 }

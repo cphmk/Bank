@@ -106,6 +106,28 @@
   </main>
 </div>
 
+<!-- Interest Modal -->
+<div class="modal-overlay" id="interestModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="t-heading">Tilskriv rente</span>
+      <button class="modal-close" onclick="closeInterestModal()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <p class="t-small" style="margin-bottom:12px;">Konto: <strong id="interestAccountName"></strong></p>
+      <div class="form-group">
+        <label class="form-label">Rentesats (%)</label>
+        <input class="form-input" type="number" id="interestRate" placeholder="5.0" min="0.01" max="100" step="0.1" />
+        <span class="form-hint">Mellem 0 og 100%</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeInterestModal()">Annuller</button>
+      <button class="btn btn-primary" onclick="doInterest()">Tilskriv rente</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
@@ -190,7 +212,10 @@ async function loadData() {
         <td class="t-small" style="color:var(--neutral-400);">${email}</td>
         <td>#${acc.id}</td>
         <td style="font-weight:600;color:var(--navy-800);">${fmtDKK(acc.balance)}</td>
-        <td><button class="btn btn-ghost btn-sm" onclick="showTransactions(${acc.id}, '${name}')">Se transaktioner</button></td>
+        <td>
+          <button class="btn btn-ghost btn-sm" onclick="showTransactions(${acc.id}, '${name}')">Transaktioner</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--amber-600);" onclick="openInterestModal(${acc.id}, '${name}')">Tilskriv rente</button>
+        </td>
       </tr>`;
   }).join('');
 }
@@ -240,6 +265,36 @@ async function showTransactions(accountId, userName) {
 
 function closeTxPanel() {
   document.getElementById('txCard').style.display = 'none';
+}
+
+/* Interest */
+let interestAccountId = null;
+
+function openInterestModal(accountId, name) {
+  interestAccountId = accountId;
+  document.getElementById('interestAccountName').textContent = `#${accountId} – ${name}`;
+  document.getElementById('interestRate').value = '';
+  document.getElementById('interestModal').classList.add('active');
+}
+
+function closeInterestModal() {
+  document.getElementById('interestModal').classList.remove('active');
+  interestAccountId = null;
+}
+
+async function doInterest() {
+  const rate = parseFloat(document.getElementById('interestRate').value);
+  if (!rate || rate <= 0) { showToast('Ugyldig rentesats', 'error'); return; }
+  try {
+    const res = await fetch(`${API}/admin/accounts/${interestAccountId}/interest`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ annualRatePercent: rate }),
+    });
+    if (!res.ok) throw new Error((await res.json()).message || 'Fejl');
+    showToast('Rente tilskrevet');
+    closeInterestModal();
+    loadData();
+  } catch (ex) { showToast(ex.message, 'error'); }
 }
 
 /* Init */

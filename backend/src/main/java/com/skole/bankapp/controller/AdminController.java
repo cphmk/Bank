@@ -1,6 +1,7 @@
 package com.skole.bankapp.controller;
 
 import com.skole.bankapp.dto.AccountResponse;
+import com.skole.bankapp.dto.InterestRequest;
 import com.skole.bankapp.dto.TransactionResponse;
 import com.skole.bankapp.dto.UserResponse;
 import com.skole.bankapp.model.Account;
@@ -11,6 +12,7 @@ import com.skole.bankapp.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -39,6 +41,16 @@ public class AdminController {
                 .map(AccountResponse::fromEntity)
                 .toList();
         return ResponseEntity.ok(accounts);
+    }
+
+    @PostMapping("/accounts/{id}/interest")
+    public ResponseEntity<AccountResponse> calculateInterest(@PathVariable Long id, @RequestBody InterestRequest request) {
+        BigDecimal interest = accountService.calculateInterest(id, request.getAnnualRatePercent());
+        BigDecimal newBalance = accountService.getBalance(id);
+        AccountResponse response = new AccountResponse();
+        response.setId(id);
+        response.setBalance(newBalance);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/accounts/{id}/transactions")

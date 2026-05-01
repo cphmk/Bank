@@ -20,7 +20,7 @@
 | F6 | `registerUser` | UserService | POST `/api/users/register` |
 | F7 | `login` | UserService | POST `/api/users/login` |
 | F8 | `createAccount` | AccountService | POST `/api/accounts` |
-| F9 | `calculateInterest` | AccountService | POST `/api/accounts/{id}/interest` |
+| F9 | `calculateInterest` | AccountService | POST `/api/admin/accounts/{id}/interest` |
 
 Bemærk: Logout (POST `/api/users/logout`) er en simpel sessionsafslutning uden dedikeret servicelogik og er ikke en testbar funktion.
 
