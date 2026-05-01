@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log ind – Kagerupsømagle Andelskasse</title>
+<link rel="stylesheet" href="ka.css" />
+<style>
+  body { background: var(--neutral-50); }
+</style>
+</head>
+<body>
+
+<div class="login-shell">
+  <!-- Brand panel -->
+  <aside class="login-brand">
+    <div class="login-brand-logo">
+      <div class="login-brand-mark">KA</div>
+      <div>
+        <div class="login-brand-name">Kagerupsømagle</div>
+        <div class="login-brand-sub">Andelskasse</div>
+      </div>
+    </div>
+
+    <div class="login-tagline">Din lokale bank.<br/>Moderne bankoplevelse.</div>
+
+    <p class="login-desc">
+      Få overblik over dine konti, foretag overførsler og hold styr på din økonomi – lige her.
+    </p>
+
+    <div class="login-features">
+      <div class="login-feature"><div class="login-feature-dot"></div>Sikker og krypteret adgang</div>
+      <div class="login-feature"><div class="login-feature-dot"></div>Øjeblikkelige overførsler</div>
+      <div class="login-feature"><div class="login-feature-dot"></div>Fuld transaktionshistorik</div>
+      <div class="login-feature"><div class="login-feature-dot"></div>Valutaomregning i realtid</div>
+
+    </div>
+  </aside>
+
+  <!-- Form panel -->
+  <main class="login-form-panel">
+    <div class="login-form-box">
+      <div>
+        <div class="t-title" style="margin-bottom:4px;">Velkommen tilbage</div>
+        <p class="t-body t-small">Log ind på din konto for at fortsætte</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="login-tabs" id="authTabs">
+        <div class="login-tab active" data-tab="login" onclick="switchTab('login')">Log ind</div>
+        <div class="login-tab" data-tab="register" onclick="switchTab('register')">Opret konto</div>
+      </div>
+
+      <!-- Login form -->
+      <form id="loginForm" class="col" style="gap:16px;" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input class="form-input" type="email" id="loginEmail" placeholder="din@email.dk" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Adgangskode</label>
+          <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+
+        <div class="row-spread" style="font-size:13px;">
+          <label class="row" style="gap:7px; cursor:pointer;">
+            <input type="checkbox" /> Husk mig
+          </label>
+          <a href="#" style="color:var(--navy-600); font-weight:500;">Glemt adgangskode?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="loginBtn">
+          Log ind
+        </button>
+
+        <div id="loginError" class="form-hint" style="color:var(--red-700);text-align:center;display:none;"></div>
+      </form>
+
+      <!-- Register form -->
+      <form id="registerForm" class="col" style="gap:16px;display:none;" onsubmit="handleRegister(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Fornavn</label>
+            <input class="form-input" type="text" id="regFirst" placeholder="Anders" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Efternavn</label>
+            <input class="form-input" type="text" id="regLast" placeholder="Nielsen" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input class="form-input" type="email" id="regEmail" placeholder="din@email.dk" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Adgangskode</label>
+          <input class="form-input" type="password" id="regPassword" placeholder="Mindst 8 tegn" required minlength="8" />
+          <span class="form-hint">Mindst 8 tegn, brug både tal og bogstaver</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gentag adgangskode</label>
+          <input class="form-input" type="password" id="regPassword2" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="registerBtn">
+          Opret konto
+        </button>
+        <div id="registerError" class="form-hint" style="color:var(--red-700);text-align:center;display:none;"></div>
+        <div id="registerSuccess" class="form-hint" style="color:var(--green-700);text-align:center;display:none;"></div>
+      </form>
+
+      <p class="t-small" style="text-align:center; color:var(--neutral-400);">
+        Ved at logge ind accepterer du vores <a href="#" style="color:var(--navy-600);">vilkår</a> og <a href="#" style="color:var(--navy-600);">privatlivspolitik</a>.
+      </p>
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  const API = '/api';
+
+  function switchTab(tab) {
+    document.querySelectorAll('.login-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.getElementById('loginForm').style.display    = tab === 'login'    ? 'flex' : 'none';
+    document.getElementById('registerForm').style.display = tab === 'register' ? 'flex' : 'none';
+  }
+
+  function showToast(msg, type = 'success') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<span>${type === 'success' ? '✓' : '✕'}</span> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('loginError');
+    btn.textContent = 'Logger ind…'; btn.disabled = true;
+    err.style.display = 'none';
+
+    const body = {
+      email:    document.getElementById('loginEmail').value,
+      password: document.getElementById('loginPassword').value,
+    };
+
+    try {
+      const res = await fetch(`${API}/users/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error((await res.json()).message || 'Forkert email eller adgangskode');
+      const data = await res.json();
+      // Store token/user info
+      localStorage.setItem('ka_token', data.token || '');
+      localStorage.setItem('ka_user',  JSON.stringify(data.user || data));
+      showToast('Logget ind! Omdirigerer…');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+    } catch (ex) {
+      err.textContent = ex.message;
+      err.style.display = 'block';
+      showToast(ex.message, 'error');
+    } finally {
+      btn.textContent = 'Log ind'; btn.disabled = false;
+    }
+  }
+
+  async function handleRegister(e) {
+    e.preventDefault();
+    const btn = document.getElementById('registerBtn');
+    const err = document.getElementById('registerError');
+    const suc = document.getElementById('registerSuccess');
+    btn.textContent = 'Opretter…'; btn.disabled = true;
+    err.style.display = 'none'; suc.style.display = 'none';
+
+    const p1 = document.getElementById('regPassword').value;
+    const p2 = document.getElementById('regPassword2').value;
+    if (p1 !== p2) {
+      err.textContent = 'Adgangskoderne matcher ikke'; err.style.display = 'block';
+      btn.textContent = 'Opret konto'; btn.disabled = false; return;
+    }
+
+    const body = {
+      name:     `${document.getElementById('regFirst').value} ${document.getElementById('regLast').value}`.trim(),
+      email:    document.getElementById('regEmail').value,
+      password: p1,
+    };
+
+    try {
+      const res = await fetch(`${API}/users/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error((await res.json()).message || 'Oprettelse fejlede');
+      suc.textContent = 'Konto oprettet! Du kan nu logge ind.';
+      suc.style.display = 'block';
+      showToast('Konto oprettet!');
+      setTimeout(() => switchTab('login'), 1500);
+    } catch (ex) {
+      err.textContent = ex.message; err.style.display = 'block';
+      showToast(ex.message, 'error');
+    } finally {
+      btn.textContent = 'Opret konto'; btn.disabled = false;
+    }
+  }
+
+  // If already logged in, go to dashboard
+  if (localStorage.getItem('ka_token')) {
+    window.location.href = 'dashboard.html';
+  }
+</script>
+</body>
+</html>
