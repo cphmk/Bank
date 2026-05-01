@@ -7,7 +7,6 @@ Bankapplikation bygget som eksamensprojekt i Software Quality. Systemet simulere
 - **Backend:** Java 17 / Spring Boot 3 (REST API)
 - **Frontend:** Vanilla HTML, CSS, JavaScript
 - **Database:** MySQL 8 (Docker)
-- **Test:** JUnit 5, Mockito
 - **Ekstern API:** ExchangeRate-API (valutaomregning)
 
 ## Kom i gang

@@ -257,19 +257,16 @@ Systemet skal håndtere alle ugyldige inputs uden at crashe. Alle fejlsituatione
 ### NFR-02 – Sikkerhed
 Passwords må aldrig gemmes i klartekst. Alle passwords skal hashes med BCrypt før persistering i databasen.
 
-### NFR-03 – Testbarhed
-Al forretningslogik skal placeres i service-laget og skal kunne unit testes isoleret fra database og HTTP-lag ved brug af Mockito. Ingen forretningslogik må ligge i controllers eller repositories.
-
-### NFR-04 – Korrekthed ved finansielle beregninger
+### NFR-03 – Korrekthed ved finansielle beregninger
 Alle beløb og beregninger skal anvende `BigDecimal` og aldrig `double` eller `float`, for at undgå afrundingsfejl ved finansielle operationer.
 
-### NFR-05 – Brugervenlighed
+### NFR-04 – Brugervenlighed
 Fejlbeskeder vist til brugeren skal være forståelige på dansk og må ikke afsløre interne systemdetaljer som stacktraces eller SQL-fejl.
 
-### NFR-06 – Skalerbarhed
+### NFR-05 – Skalerbarhed
 Kodestrukturen skal følge en lagdelt arkitektur (controller, service, repository) så det er muligt at udvide systemet uden større omstrukturering.
 
-### NFR-07 – Tilgængelighed af ekstern API
+### NFR-06 – Tilgængelighed af ekstern API
 Hvis ExchangeRate-API er utilgængelig, skal applikationen stadig fungere og vise saldoen i DKK. Fejlen fra den eksterne API må ikke påvirke kerneoperationerne (F1–F9).
 
 ---
