@@ -14,8 +14,17 @@ import java.util.List;
 public class LoanService {
 
     public LoanResponse calculateLoan(BigDecimal amount, double annualRatePercent, int termYears) {
+        if (amount == null) {
+            throw new IllegalArgumentException("Lånebeløb må ikke være null");
+        }
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Lånebeløb skal være positivt");
+        }
+        if (amount.compareTo(BigDecimal.valueOf(10_000_000)) > 0) {
+            throw new IllegalArgumentException("Lån over 10.000.000 kr kræver personlig rådgivning, kontakt din bankrådgiver");
+        }
+        if (Double.isNaN(annualRatePercent)) {
+            throw new IllegalArgumentException("Rente er ikke et gyldigt tal");
         }
         if (annualRatePercent <= 0 || annualRatePercent > 100) {
             throw new IllegalArgumentException("Rente skal være mellem 0 og 100%");
