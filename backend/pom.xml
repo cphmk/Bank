@@ -18,8 +18,16 @@
 
     <properties>
         <java.version>17</java.version>
-    </properties>
 
+        <!-- SonarQube configuration -->
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.projectKey>bankapp</sonar.projectKey>
+        <sonar.projectName>Kagerupsømagle Andelskasse</sonar.projectName>
+        <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
+        <sonar.coverage.jacoco.xmlReportPaths>
+            ${project.build.directory}/site/jacoco/jacoco.xml
+        </sonar.coverage.jacoco.xmlReportPaths>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -49,7 +57,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Integration testing with real MySQL in Docker -->
+        <!-- Integration testing with real MySQL in Docker / Testcontainers if needed -->
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>mysql</artifactId>
@@ -63,7 +71,6 @@
             <version>1.19.8</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -71,6 +78,29 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- JaCoCo generates code coverage report for SonarQube -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
