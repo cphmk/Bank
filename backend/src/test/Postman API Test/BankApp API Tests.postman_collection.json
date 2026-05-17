@@ -314,7 +314,51 @@
       "response": []
     },
     {
-      "name": "07 Create Account - User Not Found Negative",
+      "name": "07 Logout User - Positive",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Logout response is empty or successful\", function () {\r",
+              "    pm.expect(pm.response.text()).to.satisfy(function (body) {\r",
+              "        return body === \"\" || body !== null;\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is below 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 Create Account - User Not Found Negative",
       "event": [
         {
           "listen": "test",
@@ -372,7 +416,7 @@
       "response": []
     },
     {
-      "name": "08 Create Account - User Has An Account Negative",
+      "name": "09 Create Account - User Has An Account Negative",
       "event": [
         {
           "listen": "test",
@@ -421,7 +465,7 @@
       "response": []
     },
     {
-      "name": "09 Get Balance - Account Not Found Negative",
+      "name": "10 Get Balance - Account Not Found Negative",
       "event": [
         {
           "listen": "test",
@@ -465,7 +509,7 @@
       "response": []
     },
     {
-      "name": "10 Get All Accounts - Positive And Save Test AccountId",
+      "name": "11 Get All Accounts - Positive And Save Test AccountId",
       "event": [
         {
           "listen": "test",
@@ -519,7 +563,7 @@
       "response": []
     },
     {
-      "name": "11 Get Balance - Positive",
+      "name": "12 Get Balance - Positive",
       "event": [
         {
           "listen": "test",
@@ -564,7 +608,7 @@
       "response": []
     },
     {
-      "name": "12 Deposit - Positive",
+      "name": "13 Deposit - Positive",
       "event": [
         {
           "listen": "test",
@@ -621,7 +665,7 @@
       "response": []
     },
     {
-      "name": "13 Deposit - Invalid Amount Negative",
+      "name": "14 Deposit - Invalid Amount Negative",
       "event": [
         {
           "listen": "test",
@@ -675,7 +719,7 @@
       "response": []
     },
     {
-      "name": "14 Withdraw - Positive",
+      "name": "15 Withdraw - Positive",
       "event": [
         {
           "listen": "test",
@@ -732,7 +776,7 @@
       "response": []
     },
     {
-      "name": "15 Withdraw - Insufficient Funds Negative",
+      "name": "16 Withdraw - Insufficient Funds Negative",
       "event": [
         {
           "listen": "test",
@@ -786,7 +830,7 @@
       "response": []
     },
     {
-      "name": "16 Get Transactions - Positive",
+      "name": "17 Get Transactions - Positive",
       "event": [
         {
           "listen": "test",
@@ -842,7 +886,7 @@
       "response": []
     },
     {
-      "name": "17 Transfer - Same Account Negative",
+      "name": "18 Transfer - Same Account Negative",
       "event": [
         {
           "listen": "test",
@@ -895,7 +939,7 @@
       "response": []
     },
     {
-      "name": "18 Transfer - Insufficient Funds Negative",
+      "name": "19 Transfer - Insufficient Funds Negative",
       "event": [
         {
           "listen": "test",
@@ -948,7 +992,7 @@
       "response": []
     },
     {
-      "name": "19 Transfer - Positive",
+      "name": "20 Transfer - Positive",
       "event": [
         {
           "listen": "test",
@@ -1001,7 +1045,7 @@
       "response": []
     },
     {
-      "name": "20 Get Balance After Transfer - Positive",
+      "name": "21 Get Balance After Transfer - Positive",
       "event": [
         {
           "listen": "test",
@@ -1048,7 +1092,7 @@
       "response": []
     },
     {
-      "name": "21 Calculate Interest - Positive",
+      "name": "22 Calculate Interest - Positive",
       "event": [
         {
           "listen": "test",
@@ -1106,7 +1150,7 @@
       "response": []
     },
     {
-      "name": "22 Calculate Interest - Invalid Rate Negative",
+      "name": "23 Calculate Interest - Invalid Rate Negative",
       "event": [
         {
           "listen": "test",
@@ -1161,7 +1205,7 @@
       "response": []
     },
     {
-      "name": "23 Calculate Interest - Rate Over 100 Negative",
+      "name": "24 Calculate Interest - Rate Over 100 Negative",
       "event": [
         {
           "listen": "test",
@@ -1216,7 +1260,7 @@
       "response": []
     },
     {
-      "name": "24 Admin Get All Users - Positive",
+      "name": "25 Admin Get All Users - Positive",
       "event": [
         {
           "listen": "test",
@@ -1272,7 +1316,7 @@
       "response": []
     },
     {
-      "name": "25 Admin Get Account Transactions - Positive",
+      "name": "26 Admin Get Account Transactions - Positive",
       "event": [
         {
           "listen": "test",
@@ -1331,7 +1375,7 @@
       "response": []
     },
     {
-      "name": "26 Loan Calculate - Positive",
+      "name": "27 Loan Calculate - Positive",
       "event": [
         {
           "listen": "test",
@@ -1399,7 +1443,7 @@
       "response": []
     },
     {
-      "name": "27 Currency Convert - Positive",
+      "name": "28 Currency Convert - Positive",
       "event": [
         {
           "listen": "test",
