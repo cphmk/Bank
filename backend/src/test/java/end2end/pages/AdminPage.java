@@ -21,7 +21,7 @@ public class AdminPage extends BasePage {
 
     // Interest modal
     private final Locator interestRateField = page.locator("xpath=//input[@id='interestRate']");
-    private final Locator interestSubmit = page.locator("xpath=//button[text()='Tilskriv rente']");
+    private final Locator interestSubmit = page.locator("xpath=//div[contains(@class,'modal')]//button[text()='Tilskriv rente']");
     private final Locator interestCancelBtn = page.locator("xpath=//button[text()='Annuller']");
 
     // Transaction panel
