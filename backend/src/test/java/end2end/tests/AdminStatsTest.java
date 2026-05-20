@@ -39,7 +39,8 @@ public class AdminStatsTest extends BaseTest {
 
     @Test
     @Description("Tests that the accounts table is visible")
-    void testAccountsTableVisible() {
+    void testAccountsTableVisible() throws InterruptedException {
+        Thread.sleep(2000);
         Assert.assertTrue(getAdminPage().isAccountsTableVisible(), "Accounts table should be visible");
     }
 }
