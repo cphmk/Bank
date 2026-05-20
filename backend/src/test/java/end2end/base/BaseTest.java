@@ -1,20 +1,21 @@
 package end2end.base;
 
 import com.microsoft.playwright.*;
+import end2end.pages.AdminPage;
 import end2end.pages.AuthPage;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
+import end2end.pages.DashboardPage;
+import org.testng.annotations.*;
 
 public class BaseTest {
-    private final String url = "http://localhost:3000";
+
     protected Playwright playwright;
     protected Browser browser;
     protected BrowserContext context;
     protected Page page;
 
     private AuthPage authPage;
+    private DashboardPage dashboardPage;
+    private AdminPage adminPage;
 
     @BeforeClass
     public void launchBrowser() {
@@ -27,11 +28,15 @@ public class BaseTest {
     @BeforeMethod
     public void createContextAndPage() {
         context = browser.newContext(new Browser.NewContextOptions()
-                .setBaseURL(url)
+                .setBaseURL("http://localhost:3000")
                 .setViewportSize(1280, 720)
         );
         page = context.newPage();
-        page.navigate(url);
+        page.navigate("http://localhost:3000");
+
+        authPage = null;
+        dashboardPage = null;
+        adminPage = null;
     }
 
     @AfterMethod
@@ -48,5 +53,15 @@ public class BaseTest {
     protected AuthPage getAuthPage() {
         if (authPage == null) authPage = new AuthPage(page);
         return authPage;
+    }
+
+    protected DashboardPage getDashboardPage() {
+        if (dashboardPage == null) dashboardPage = new DashboardPage(page);
+        return dashboardPage;
+    }
+
+    protected AdminPage getAdminPage() {
+        if (adminPage == null) adminPage = new AdminPage(page);
+        return adminPage;
     }
 }
