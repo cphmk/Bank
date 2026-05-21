@@ -8,4 +8,9 @@ public abstract class BasePage {
         this.page = page;
     }
 
+    public void wait(int milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {}
+    }
 }
