@@ -18,8 +18,6 @@
 
     <properties>
         <java.version>17</java.version>
-
-        <!-- SonarQube configuration -->
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.projectKey>bankapp</sonar.projectKey>
         <sonar.projectName>Kagerupsømagle Andelskasse</sonar.projectName>
