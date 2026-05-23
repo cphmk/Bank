@@ -28,6 +28,7 @@ public class TransferTest extends BaseTest {
     void testTransferNoDescription() {
         getDashboardPage().transfer("4", 25.00, null);
         Assert.assertTrue(getDashboardPage().getToastMessage().contains("overført"), "Toast should confirm transfer");
+        getDashboardPage().wait(1500);
         Assert.assertEquals(getDashboardPage().getFirstTransactionName(), "Overførsel", "Should fall back to type label");
     }
 

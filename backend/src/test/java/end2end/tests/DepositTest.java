@@ -29,6 +29,7 @@ public class DepositTest extends BaseTest {
     void testDepositNoDescription() {
         getDashboardPage().deposit(100.00, null);
         Assert.assertTrue(getDashboardPage().getToastMessage().contains("indsat"), "Toast should confirm deposit");
+        getDashboardPage().wait(1500);
         Assert.assertEquals(getDashboardPage().getFirstTransactionName(), "Indbetaling", "Should fall back to type label");
     }
 

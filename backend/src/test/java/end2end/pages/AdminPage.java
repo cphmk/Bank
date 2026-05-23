@@ -32,12 +32,12 @@ public class AdminPage extends BasePage {
     // Logout
     private final Locator logoutButton = page.locator("xpath=//a[contains(.,'Log ud')]");
 
-    private Locator transactionButtonForUser(String name) {
-        return page.locator("xpath=//tr[td[text()='" + name + "']]//button[text()='Transaktioner']");
+    private Locator transactionButtonForUser(String email) {
+        return page.locator("xpath=//tr[td[text()='" + email + "']]//button[text()='Transaktioner']");
     }
 
-    private Locator interestButtonForUser(String name) {
-        return page.locator("xpath=//tr[td[text()='" + name + "']]//button[text()='Tilskriv rente']");
+    private Locator interestButtonForUser(String email) {
+        return page.locator("xpath=//tr[td[text()='" + email + "']]//button[text()='Tilskriv rente']");
     }
 
     public String getUserCount() {
@@ -61,8 +61,8 @@ public class AdminPage extends BasePage {
         return accountsBody.isVisible();
     }
 
-    public void openTransactionsForUser(String name) {
-        transactionButtonForUser(name).click();
+    public void openTransactionsForUser(String email) {
+        transactionButtonForUser(email).click();
         txCard.waitFor();
     }
 
@@ -74,8 +74,8 @@ public class AdminPage extends BasePage {
         closeTxButton.click();
     }
 
-    public void applyInterest(String name, double rate) {
-        interestButtonForUser(name).click();
+    public void applyInterest(String email, double rate) {
+        interestButtonForUser(email).click();
         interestRateField.fill(String.valueOf(rate));
         interestSubmit.click();
     }

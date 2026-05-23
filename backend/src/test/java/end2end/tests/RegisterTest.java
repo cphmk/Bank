@@ -43,7 +43,7 @@ public class RegisterTest extends BaseTest {
     void testRegisterShortPassword() {
         getAuthPage().register("Test User", "test@email.dk", "abc", "abc");
         getAuthPage().wait(1500);
-        Assert.assertTrue(getAuthPage().isDashboardLoaded(),
+        Assert.assertFalse(getAuthPage().isDashboardLoaded(),
                 "Dashboard was not loaded");
     }
 }
