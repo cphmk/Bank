@@ -17,25 +17,24 @@ public class CurrencyService {
     private final AccountRepository accountRepository;
     private final RestTemplate restTemplate = new RestTemplate();
 
-    private static final String API_URL = "https://v6.exchangerate-api.com/v6/%s/latest/DKK";
+    private static final String API_URL = "https://api.frankfurter.dev/v1/latest?from=DKK";
 
     public CurrencyService(AccountRepository accountRepository) {
         this.accountRepository = accountRepository;
     }
 
-    public CurrencyResponse convertBalance(Long accountId, String currency, String apiKey) {
+    public CurrencyResponse convertBalance(Long accountId, String currency) {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new AccountNotFoundException("Konto ikke fundet"));
 
         BigDecimal balance = account.getBalance();
 
         try {
-            String url = String.format(API_URL, apiKey);
             @SuppressWarnings("unchecked")
-            Map<String, Object> response = restTemplate.getForObject(url, Map.class);
+            Map<String, Object> response = restTemplate.getForObject(API_URL, Map.class);
 
             @SuppressWarnings("unchecked")
-            Map<String, Number> rates = (Map<String, Number>) response.get("conversion_rates");
+            Map<String, Number> rates = (Map<String, Number>) response.get("rates");
 
             Number rateValue = rates.get(currency.toUpperCase());
             if (rateValue == null) {
