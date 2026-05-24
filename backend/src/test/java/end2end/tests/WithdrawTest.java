@@ -29,6 +29,7 @@ public class WithdrawTest extends BaseTest {
     void testWithdrawNoDescription() {
         getDashboardPage().withdraw(50.00, null);
         Assert.assertTrue(getDashboardPage().getToastMessage().contains("hævet"), "Toast should confirm withdrawal");
+        getDashboardPage().wait(1500);
         Assert.assertEquals(getDashboardPage().getFirstTransactionName(), "Hævning", "Should fall back to type label");
     }
 
