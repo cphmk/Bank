@@ -53,11 +53,22 @@ mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SoakTestSimulatio
 
 Anbefalet rækkefølge: Load, Stress, Spike, Soak.
 
+**Mac / Linux (bash):**
+
 ```bash
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.LoadTestSimulation && \
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.StressTestSimulation && \
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SpikeTestSimulation && \
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SoakTestSimulation
+```
+
+**Windows (PowerShell):**
+
+```powershell
+mvn gatling:test '-Dgatling.simulationClass=bankapp.simulations.LoadTestSimulation'; if ($LASTEXITCODE -eq 0) { `
+mvn gatling:test '-Dgatling.simulationClass=bankapp.simulations.StressTestSimulation' }; if ($LASTEXITCODE -eq 0) { `
+mvn gatling:test '-Dgatling.simulationClass=bankapp.simulations.SpikeTestSimulation' }; if ($LASTEXITCODE -eq 0) { `
+mvn gatling:test '-Dgatling.simulationClass=bankapp.simulations.SoakTestSimulation' }
 ```
 
 ## Rapporter
