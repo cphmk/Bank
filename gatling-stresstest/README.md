@@ -1,15 +1,15 @@
 # Gatling Load Testing i Java
 
-Stress tests til Kagerupsoemagle Andelskasse backend. Skrevet i Java med Gatling 3.11 og koeres via Maven.
+Stress tests til Kagerupsømagle Andelskasse backend. Skrevet i Java med Gatling 3.11 og køres via Maven.
 
-## Forudsaetninger
+## Forudsætninger
 
 - Java 17+
 - Maven
-- MySQL-databasen koerende (via Docker Compose)
-- Spring Boot backend koerende paa `http://localhost:8080`
+- MySQL-databasen kørende (via Docker Compose)
+- Spring Boot backend kørende på `http://localhost:8080`
 
-## Koer testene
+## Kør testene
 
 Naviger til mappen:
 
@@ -43,15 +43,15 @@ mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SpikeTestSimulati
 
 ### Soak Test (ca. 5.5 min)
 
-50 samtidige brugere holdt konstant i 5 minutter. Afslorer memory leaks og connection pool exhaustion.
+50 samtidige brugere holdt konstant i 5 minutter. Afslører memory leaks og connection pool exhaustion.
 
 ```bash
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SoakTestSimulation
 ```
 
-### Koer alle tests i raekkefoelge
+### Kør alle tests i rækkefølge
 
-Anbefalet raekkefoelge: Load, Stress, Spike, Soak.
+Anbefalet rækkefølge: Load, Stress, Spike, Soak.
 
 ```bash
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.LoadTestSimulation && \
@@ -70,17 +70,17 @@ Rapporten ligger i:
 gatling-stresstest/target/gatling/<simulations-navn>-<timestamp>/index.html
 ```
 
-Mappenavnet indeholder et timestamp, saa hver koersel faar sin egen mappe. Den seneste koersel har det hoejeste timestamp.
+Mappenavnet indeholder et timestamp, så hver kørsel får sin egen mappe. Den seneste kørsel har det højeste timestamp.
 
 ## Oprydning af testdata
 
-Testene opretter brugere med email-domaeenet `@loadtest.com`. Efter koersel bor testdata fjernes fra databasen.
+Testene opretter brugere med email-domænet `@loadtest.com`. Efter kørsel bør testdata fjernes fra databasen.
 
-Aaben `cleanup.sql` i MySQL Workbench og koer den mod `bankapp`-databasen. Scriptet sletter alle brugere, konti og transaktioner tilknyttet test-emails (`@loadtest.com`, `@test.dk`, `@email.dk`).
+Åbn `cleanup.sql` i MySQL Workbench og kør den mod `bankapp`-databasen. Scriptet sletter alle brugere, konti og transaktioner tilknyttet test-emails (`@loadtest.com`, `@test.dk`, `@email.dk`).
 
 ## Hvad testes
 
-Hver test koerer to scenarier parallelt: en normal bruger og en admin-bruger.
+Hver test kører to scenarier parallelt: en normal bruger og en admin-bruger.
 
 **Bank User:** register, login, deposit, withdraw, get balance, get transactions, calculate loan.
 
