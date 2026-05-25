@@ -134,6 +134,11 @@ public class AccountService {
         return interest;
     }
 
+    public Account getAccountByUserId(Long userId) {
+        return accountRepository.findByUserId(userId)
+                .orElseThrow(() -> new AccountNotFoundException("Ingen konto fundet for bruger"));
+    }
+
     @Transactional
     public Account createAccount(Long userId) {
         User user = userRepository.findById(userId)

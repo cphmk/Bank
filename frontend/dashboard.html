@@ -338,7 +338,7 @@ let accountId = null;
 
 async function loadAccount() {
   try {
-    const res = await fetch(`${API}/accounts/${user.id}`, {
+    const res = await fetch(`${API}/accounts/user/${user.id}`, {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
     });
