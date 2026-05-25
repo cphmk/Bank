@@ -1459,14 +1459,14 @@
               "    pm.expect(json.originalBalance).to.exist;\r",
               "    pm.expect(json.convertedBalance).to.exist;\r",
               "    pm.expect(json.currency).to.exist;\r",
-              "    pm.expect(json.message).to.exist;\r",
+              "    pm.expect(json.rate).to.exist;\r",
               "});\r",
               "\r",
-              "pm.test(\"Currency fallback returns DKK when conversion is unavailable\", function () {\r",
+              "pm.test(\"Conversion returns EUR with converted balance\", function () {\r",
               "    const json = pm.response.json();\r",
               "\r",
-              "    pm.expect(json.currency).to.eql(\"DKK\");\r",
-              "    pm.expect(json.convertedBalance).to.eql(json.originalBalance);\r",
+              "    pm.expect(json.currency).to.eql(\"EUR\");\r",
+              "    pm.expect(json.convertedBalance).to.not.eql(json.originalBalance);\r",
               "});\r",
               "\r",
               "pm.test(\"Response time is below 3000ms\", function () {\r",
@@ -1500,6 +1500,62 @@
             {
               "key": "currency",
               "value": "EUR"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "29 Currency Convert - Invalid Currency Negative",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Fallback returns DKK for invalid currency\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "\r",
+              "    pm.expect(json.originalBalance).to.exist;\r",
+              "    pm.expect(json.currency).to.eql(\"DKK\");\r",
+              "    pm.expect(json.message).to.include(\"Ugyldig valutakode\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is below 3000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/currency/convert?accountId={{accountId}}&currency=XYZ",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "currency",
+            "convert"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "{{accountId}}"
+            },
+            {
+              "key": "currency",
+              "value": "XYZ"
             }
           ]
         }
