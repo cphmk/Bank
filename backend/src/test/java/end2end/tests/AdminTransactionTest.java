@@ -16,14 +16,14 @@ public class AdminTransactionTest extends BaseTest {
     @Test
     @Description("Tests that clicking Transaktioner opens the transaction panel")
     void testOpenTransactionPanel() {
-        getAdminPage().openTransactionsForUser("Hans Jensen");
+        getAdminPage().openTransactionsForUser("hans@ka.dk");
         Assert.assertTrue(getAdminPage().isTransactionPanelVisible(), "Transaction panel should be visible");
     }
 
     @Test
     @Description("Tests that the transaction panel can be closed")
     void testCloseTransactionPanel() {
-        getAdminPage().openTransactionsForUser("Hans Jensen");
+        getAdminPage().openTransactionsForUser("hans@ka.dk");
         getAdminPage().closeTransactionPanel();
         Assert.assertFalse(getAdminPage().isTransactionPanelVisible(), "Transaction panel should be closed");
     }

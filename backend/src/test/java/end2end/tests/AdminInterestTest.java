@@ -15,18 +15,18 @@ public class AdminInterestTest extends BaseTest {
     @Test
     @Description("Tests that interest can be applied to a user account")
     void testApplyInterestValid() {
-        getAdminPage().applyInterest("Hans Jensen", 5.0);
+        getAdminPage().applyInterest("hans@ka.dk", 5.0);
     }
 
     @Test
     @Description("Tests that a low interest rate can be applied")
     void testApplyInterestLowRate() {
-        getAdminPage().applyInterest("Mette Nielsen", 0.1);
+        getAdminPage().applyInterest("mette@ka.dk", 0.1);
     }
 
     @Test
     @Description("Tests that a high interest rate can be applied")
     void testApplyInterestHighRate() {
-        getAdminPage().applyInterest("Lars Pedersen", 99.9);
+        getAdminPage().applyInterest("lars@ka.dk", 99.9);
     }
 }

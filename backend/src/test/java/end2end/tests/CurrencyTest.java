@@ -29,7 +29,8 @@ public class CurrencyTest extends BaseTest {
     @Description("Tests that currency conversion returns a result for each supported currency")
     void testCurrencyConvert(String currency) {
         String result = getDashboardPage().convertCurrency(currency);
-        Assert.assertFalse(result.isEmpty(), "Result should not be empty for currency: " + currency);
-        Assert.assertNotEquals(result, "Omregning ikke tilgængelig", "Conversion should succeed for: " + currency);
+        Assert.assertTrue(result.contains("kr"), "Result should contain DKK amount");
+        Assert.assertTrue(result.contains("="), "Result should contain conversion equals sign");
+        Assert.assertTrue(result.contains(currency), "Result should contain the target currency code");
     }
 }
