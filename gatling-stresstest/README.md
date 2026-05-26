@@ -1,4 +1,4 @@
-# Gatling Load Testing i Java
+    # Gatling Load Testing i Java
 
 Stress tests til Kagerupsømagle Andelskasse backend. Skrevet i Java med Gatling 3.11 og køres via Maven.
 
@@ -24,6 +24,10 @@ Baseline-test. Ramp op til 100 samtidige brugere, hold stabilt i 1 minut, ramp n
 ```bash
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.LoadTestSimulation
 ```
+For Windows:
+```bash
+mvn gatling:test "-Dgatling.simulationClass=bankapp.simulations.LoadTestSimulation"
+```
 
 ### Stress Test (ca. 3 min)
 
@@ -31,6 +35,11 @@ Trappetrins-stigning fra 50 til 300 samtidige brugere i trin af 50. Finder brist
 
 ```bash
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.StressTestSimulation
+```
+
+For Windows:
+```bash
+mvn gatling:test "-Dgatling.simulationClass=bankapp.simulations.StressTestSimulation"
 ```
 
 ### Spike Test (ca. 2.5 min)
@@ -41,12 +50,22 @@ mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.StressTestSimulat
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SpikeTestSimulation
 ```
 
+For Windows:
+```bash
+mvn gatling:test "-Dgatling.simulationClass=bankapp.simulations.SpikeTestSimulation"
+```
+
 ### Soak Test (ca. 5.5 min)
 
 50 samtidige brugere holdt konstant i 5 minutter. Afslører memory leaks og connection pool exhaustion.
 
 ```bash
 mvn gatling:test -Dgatling.simulationClass=bankapp.simulations.SoakTestSimulation
+```
+
+For Windows
+```bash
+mvn gatling:test "-Dgatling.simulationClass=bankapp.simulations.SoakTestSimulation"
 ```
 
 ### Kør alle tests i rækkefølge
