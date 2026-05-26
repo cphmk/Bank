@@ -122,6 +122,11 @@
               <option value="GBP">GBP – Pund</option>
               <option value="SEK">SEK – Svensk krone</option>
               <option value="NOK">NOK – Norsk krone</option>
+              <option value="CHF">CHF – Schweizerfranc</option>
+              <option value="JPY">JPY – Japansk yen</option>
+              <option value="PLN">PLN – Polsk zloty</option>
+              <option value="CZK">CZK – Tjekkisk koruna</option>
+              <option value="CAD">CAD – Canadisk dollar</option>
             </select>
           </div>
           <button class="btn btn-secondary btn-sm btn-full" onclick="doConvert()">Omregn saldo</button>
@@ -333,7 +338,7 @@ let accountId = null;
 
 async function loadAccount() {
   try {
-    const res = await fetch(`${API}/accounts/${user.id}`, {
+    const res = await fetch(`${API}/accounts/user/${user.id}`, {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
     });

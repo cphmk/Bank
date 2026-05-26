@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Kagerupsømagle Andelskasse – E2E Suite" verbose="1" parallel="tests" thread-count="1">
+
+    <test name="Auth – Login">
+        <classes>
+            <class name="end2end.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Auth – Register">
+        <classes>
+            <class name="end2end.tests.RegisterTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard – Deposit">
+        <classes>
+            <class name="end2end.tests.DepositTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard – Withdraw">
+        <classes>
+            <class name="end2end.tests.WithdrawTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard – Transfer">
+        <classes>
+            <class name="end2end.tests.TransferTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard – Currency">
+        <classes>
+            <class name="end2end.tests.CurrencyTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard – Loan Calculator">
+        <classes>
+            <class name="end2end.tests.LoanTest"/>
+        </classes>
+    </test>
+
+    <test name="Admin – Stats">
+        <classes>
+            <class name="end2end.tests.AdminStatsTest"/>
+        </classes>
+    </test>
+
+    <test name="Admin – Transactions">
+        <classes>
+            <class name="end2end.tests.AdminTransactionTest"/>
+        </classes>
+    </test>
+
+    <test name="Admin – Interest">
+        <classes>
+            <class name="end2end.tests.AdminInterestTest"/>
+        </classes>
+    </test>
+
+    <!--<test name="Admin – Logout">
+        <classes>
+            <class name="end2end.tests.AdminLogoutTest"/>
+        </classes>
+    </test> -->
+
+</suite>
