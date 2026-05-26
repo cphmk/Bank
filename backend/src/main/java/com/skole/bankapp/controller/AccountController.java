@@ -35,6 +35,12 @@ public class AccountController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<AccountResponse> getAccountByUserId(@PathVariable Long userId) {
+        Account account = accountService.getAccountByUserId(userId);
+        return ResponseEntity.ok(AccountResponse.fromEntity(account));
+    }
+
     @PostMapping("/{id}/deposit")
     public ResponseEntity<AccountResponse> deposit(@PathVariable Long id, @RequestBody DepositRequest request) {
         BigDecimal newBalance = accountService.deposit(id, request.getAmount(), request.getDescription());

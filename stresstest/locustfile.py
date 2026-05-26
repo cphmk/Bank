@@ -45,9 +45,9 @@ class BankUser(HttpUser):
         # /api/admin/accounts has no auth guard in this application.
         if self.user_id:
             with self.client.get(
-                "/api/admin/accounts",
-                catch_response=True,
-                name="/api/admin/accounts [setup]",
+                    "/api/admin/accounts",
+                    catch_response=True,
+                    name="/api/admin/accounts [setup]",
             ) as resp:
                 if resp.status_code == 200:
                     accounts = resp.json()

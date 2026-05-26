@@ -52,7 +52,7 @@ Holds 50 users for **30 minutes**.
 Use this to detect **memory leaks**, connection pool exhaustion, or gradual performance degradation over time.
 
 ```bash
-python -m locust -f locustfile.py,shapes/soak.py --host http://localhost:8080
+python -m locust -f results/locustfile.py,results/shapes/soak.py --host http://localhost:8080
 ```
 
 ---
@@ -62,7 +62,7 @@ Warm-up at 10 users → sudden spike to 200 users → drops back to 10.
 Use this to test how the application **recovers** from sudden bursts of traffic (e.g. a news mention or holiday rush).
 
 ```bash
-python -m locust -f locustfile.py,shapes/spike.py --host http://localhost:8080
+python -m locust -f results/locustfile.py,results/shapes/spike.py --host http://localhost:8080
 ```
 
 ---
@@ -72,7 +72,7 @@ Steps up from 50 to 300 users in increments of 50 every 60 seconds.
 Use this to find the point at which the application starts **degrading or failing**.
 
 ```bash
-python -m locust -f locustfile.py,shapes/stress.py --host http://localhost:8080
+python -m locust -f results/locustfile.py,results/shapes/stress.py --host http://localhost:8080
 ```
 
 ---
@@ -81,12 +81,13 @@ python -m locust -f locustfile.py,shapes/stress.py --host http://localhost:8080
 
 ```
 stresstest/
-├── shapes/
-│   ├── load.py       # Load test shape
-│   ├── soak.py       # Soak test shape
-│   ├── spike.py      # Spike test shape
-│   └── stress.py     # Stress test shape
-└── locustfile.py     # User behaviour (BankUser + AdminUser tasks)
+├── results/
+│   ├── shapes/
+│   │   ├── load.py       # Load test shape
+│   │   ├── soak.py       # Soak test shape
+│   │   ├── spike.py      # Spike test shape
+│   │   └── stress.py     # Stress test shape
+│   └── locustfile.py     # User behaviour (BankUser + AdminUser tasks)
 └── README.md
 ```
 
