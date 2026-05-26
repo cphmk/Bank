@@ -76,6 +76,7 @@ public class DashboardPage extends BasePage {
     public String convertCurrency(String currency) {
         currencySelect.selectOption(currency);
         currencyButton.click();
+        wait(1000);
         currencyResult.waitFor();
         return currencyResult.innerText();
     }
