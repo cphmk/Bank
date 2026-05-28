@@ -3,23 +3,18 @@ package com.skole.bankapp.service;
 import com.skole.bankapp.dto.LoanResponse;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.mockito.InjectMocks;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(MockitoExtension.class)
 class LoanServiceCalculateLoanTest {
 
-    @InjectMocks
-    private LoanService loanService;
+    private final LoanService loanService = new LoanService();
 
     // ==================== VALIDE TEST CASES (13 stk) ====================
 
