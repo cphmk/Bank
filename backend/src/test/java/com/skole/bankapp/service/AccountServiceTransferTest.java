@@ -151,4 +151,20 @@ class AccountServiceTransferTest {
         assertThrows(AccountNotFoundException.class,
                 () -> accountService.transfer(99L, 2L, new BigDecimal("200.00"), "Test"));
     }
+
+    @Test
+    @DisplayName("F3: Modtagerkonto ikke fundet kaster AccountNotFoundException")
+    void transfer_modtagerIkkeFundet_kasterException() {
+        // Arrange
+        Account fromAccount = new Account();
+        fromAccount.setId(1L);
+        fromAccount.setBalance(new BigDecimal("1000.00"));
+
+        when(accountRepository.findById(1L)).thenReturn(Optional.of(fromAccount));
+        when(accountRepository.findById(99L)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(AccountNotFoundException.class,
+                () -> accountService.transfer(1L, 99L, new BigDecimal("200.00"), "Test"));
+    }
 }
