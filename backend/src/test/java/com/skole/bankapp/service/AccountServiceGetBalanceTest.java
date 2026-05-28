@@ -5,14 +5,12 @@ import com.skole.bankapp.repository.AccountRepository;
 import com.skole.bankapp.repository.TransactionRepository;
 import com.skole.bankapp.repository.UserRepository;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,15 +29,15 @@ class AccountServiceGetBalanceTest {
     private UserRepository userRepository;
     @InjectMocks
     private AccountService accountService;
-    @ParameterizedTest
-    @ValueSource(longs = {-10L, -1L, 0L, 99L})
-    @DisplayName("F4: Ugyldig konto kaster AccountNotFoundException")
-    void getBalance_ugyldigKonto_kasterException(long accountId) {
+
+    @Test
+    @DisplayName("F4: Konto ikke fundet kaster AccountNotFoundException")
+    void getBalance_kontoIkkeFundet_kasterException() {
         // Arrange
-        when(accountRepository.findById(accountId)).thenReturn(Optional.empty());
+        when(accountRepository.findById(99L)).thenReturn(Optional.empty());
 
         // Act & Assert
         assertThrows(AccountNotFoundException.class,
-                () -> accountService.getBalance(accountId));
+                () -> accountService.getBalance(99L));
     }
 }

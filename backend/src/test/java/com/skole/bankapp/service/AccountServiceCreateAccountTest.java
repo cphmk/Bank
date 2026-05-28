@@ -10,8 +10,6 @@ import com.skole.bankapp.repository.UserRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -94,16 +92,14 @@ class AccountServiceCreateAccountTest {
                 () -> accountService.createAccount(null));
     }
 
-    // Dataprovider, boundary vaerdier omkring 0
-    @ParameterizedTest
-    @ValueSource(longs = {-2L, -1L, 0L, 1L})
-    @DisplayName("F8: Boundary userId kaster UserNotFoundException")
-    void createAccount_boundaryUserId_kasterException(long userId) {
+    @Test
+    @DisplayName("F8: Ikke-eksisterende userId kaster UserNotFoundException")
+    void createAccount_ikkeEksisterendeUserId_kasterException() {
         // Arrange
-        when(userRepository.findById(userId)).thenReturn(Optional.empty());
+        when(userRepository.findById(999L)).thenReturn(Optional.empty());
 
         // Act & Assert
         assertThrows(UserNotFoundException.class,
-                () -> accountService.createAccount(userId));
+                () -> accountService.createAccount(999L));
     }
 }

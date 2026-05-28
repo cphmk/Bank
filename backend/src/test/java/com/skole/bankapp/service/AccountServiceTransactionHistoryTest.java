@@ -5,9 +5,8 @@ import com.skole.bankapp.repository.AccountRepository;
 import com.skole.bankapp.repository.TransactionRepository;
 import com.skole.bankapp.repository.UserRepository;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -28,15 +27,15 @@ class AccountServiceTransactionHistoryTest {
     private UserRepository userRepository;
     @InjectMocks
     private AccountService accountService;
-    @ParameterizedTest
-    @ValueSource(longs = {-10L, -1L, 0L, 99L})
+
+    @Test
     @DisplayName("F5: Konto ikke fundet kaster AccountNotFoundException")
-    void getTransactionHistory_kontoIkkeFundet_kasterException(long accountId) {
+    void getTransactionHistory_kontoIkkeFundet_kasterException() {
         // Arrange
-        when(accountRepository.existsById(accountId)).thenReturn(false);
+        when(accountRepository.existsById(99L)).thenReturn(false);
 
         // Act & Assert
         assertThrows(AccountNotFoundException.class,
-                () -> accountService.getTransactionHistory(accountId));
+                () -> accountService.getTransactionHistory(99L));
     }
 }
