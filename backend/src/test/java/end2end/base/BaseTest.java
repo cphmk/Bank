@@ -1,9 +1,13 @@
 package end2end.base;
 
+import com.microsoft.playwright.Page;
 import end2end.pages.AdminPage;
 import end2end.pages.AuthPage;
 import end2end.pages.DashboardPage;
 import org.testng.annotations.*;
+import io.qameta.allure.Allure;
+import org.testng.ITestResult;
+import java.io.ByteArrayInputStream;
 
 public class BaseTest {
 
@@ -25,7 +29,21 @@ public class BaseTest {
     }
 
     @AfterMethod
-    public void closePage() {
+    public void closePage(ITestResult result) {
+        if (result.getStatus() == ITestResult.FAILURE) {
+            Page page = PlaywrightFactory.getPage();
+            if (page != null) {
+                byte[] screenshot = page.screenshot(
+                        new Page.ScreenshotOptions().setFullPage(true)
+                );
+                Allure.addAttachment(
+                        "Screenshot – " + result.getName(),
+                        "image/png",
+                        new ByteArrayInputStream(screenshot),
+                        "png"
+                );
+            }
+        }
         PlaywrightFactory.teardownPage();
     }
 

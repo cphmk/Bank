@@ -1,7 +1,7 @@
 package end2end.tests;
 
 import end2end.base.BaseTest;
-import org.springframework.context.annotation.Description;
+import io.qameta.allure.Description;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
