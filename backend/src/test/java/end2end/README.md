@@ -29,7 +29,11 @@ irm get.scoop.sh | iex
 scoop install allure
 ```
 ### Generate report
-Below command generates the report with the index.html
+First clean the target folder using Maven clean
+```bash
+mvn clean
+```
+Then, use below command to generate the report with the index.html
 ```bash
 allure generate target/allure-results --clean -o target/allure-report
 ```
