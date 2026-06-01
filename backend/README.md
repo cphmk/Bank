@@ -41,6 +41,22 @@ Kører på **http://localhost:8080**
 |---|---|---|
 | GET | `/api/currency/convert?accountId={id}&currency={kode}` | Omregn saldo |
 
+## Tests
+
+### Unit- og integrationstests
+
+```bash
+mvn clean test -Dspring.profiles.active=test
+```
+
+### End-to-end tests (Playwright + TestNG)
+
+```bash
+mvn clean test -Pe2e
+```
+
+Kræver kørende backend og frontend.
+
 ## Konfiguration
 
 Se `src/main/resources/application.properties` for DB-forbindelse og API-nøgle.
