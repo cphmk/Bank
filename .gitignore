@@ -8,6 +8,9 @@ target/
 *.jar
 *.war
 
+# AspectJ dumps
+ajcore.*.txt
+
 # OS
 .DS_Store
 Thumbs.db
