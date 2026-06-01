@@ -1,4 +1,7 @@
-package com.skole.bankapp.service;
+package unit_test;
+
+import com.skole.bankapp.service.AccountService;
+import com.skole.bankapp.service.UserService;
 
 import com.skole.bankapp.exception.EmailAlreadyExistsException;
 import com.skole.bankapp.model.Account;
@@ -11,8 +14,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.NullSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;

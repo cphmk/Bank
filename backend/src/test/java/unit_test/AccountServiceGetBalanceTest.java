@@ -1,4 +1,6 @@
-package com.skole.bankapp.service;
+package unit_test;
+
+import com.skole.bankapp.service.AccountService;
 
 import com.skole.bankapp.exception.AccountNotFoundException;
 import com.skole.bankapp.repository.AccountRepository;

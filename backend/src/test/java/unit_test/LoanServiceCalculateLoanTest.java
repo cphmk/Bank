@@ -1,4 +1,6 @@
-package com.skole.bankapp.service;
+package unit_test;
+
+import com.skole.bankapp.service.LoanService;
 
 import com.skole.bankapp.dto.LoanResponse;
 import org.junit.jupiter.api.DisplayName;
