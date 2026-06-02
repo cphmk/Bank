@@ -169,7 +169,7 @@
                                 <suiteXmlFile>testng.xml</suiteXmlFile>
                             </suiteXmlFiles>
                             <argLine>
-                                -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/1.9.21/aspectjweaver-1.9.21.jar"
+                                -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/1.9.22/aspectjweaver-1.9.22.jar"
                             </argLine>
                             <excludes combine.self="override"/>
                         </configuration>
